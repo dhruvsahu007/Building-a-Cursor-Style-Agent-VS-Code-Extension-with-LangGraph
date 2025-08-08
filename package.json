@@ -1,0 +1,339 @@
+{
+	"name": "cursor-style-agent-hil",
+	"displayName": "Cursor-Style AI Agent with HIL & Planning",
+	"description": "AI-powered code editing extension with Human-in-the-Loop approval workflows and intelligent task planning",
+	"version": "0.2.0",
+	"engines": {
+		"vscode": "^1.74.0"
+	},
+	"categories": [
+		"Other",
+		"Machine Learning"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "cursor-agent.smartEdit",
+				"title": "Smart Edit",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.semanticSearch",
+				"title": "Semantic Search",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.regexSearch",
+				"title": "Regex Search",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.replaceText",
+				"title": "Replace Text",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.insertAtCursor",
+				"title": "Insert at Cursor",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.showEditHistory",
+				"title": "Show Edit History",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.createPlan",
+				"title": "Create Task Plan",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.showPlanProgress",
+				"title": "Show Plan Progress",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.approvalCenter",
+				"title": "Open Approval Center",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.pauseExecution",
+				"title": "Pause Current Execution",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.resumeExecution",
+				"title": "Resume Execution",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.runTerminalCommand",
+				"title": "Run Terminal Command",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.executeTests",
+				"title": "Execute Tests",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.analyzeCode",
+				"title": "Analyze Code Quality",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.showTerminalHistory",
+				"title": "Show Terminal History",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.openErrorRecovery",
+				"title": "Open Error Recovery",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.showModeSelector",
+				"title": "Switch Agent Mode",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.showEvaluationDashboard",
+				"title": "Show Evaluation Dashboard",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.exportMetrics",
+				"title": "Export Performance Metrics",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.clearMetrics",
+				"title": "Clear All Metrics",
+				"category": "Cursor Agent"
+			},
+			{
+				"command": "cursor-agent.optimizePerformance",
+				"title": "Optimize Performance",
+				"category": "Cursor Agent"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "cursor-agent.smartEdit",
+				"key": "ctrl+shift+e",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "cursor-agent.semanticSearch",
+				"key": "ctrl+shift+s",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "cursor-agent.createPlan",
+				"key": "ctrl+shift+p",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "cursor-agent.approvalCenter",
+				"key": "ctrl+shift+a"
+			},
+			{
+				"command": "cursor-agent.runTerminalCommand",
+				"key": "ctrl+shift+t",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "cursor-agent.executeTests",
+				"key": "ctrl+shift+r",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "cursor-agent.showModeSelector",
+				"key": "ctrl+shift+m",
+				"when": "editorTextFocus"
+			},
+			{
+				"command": "cursor-agent.showEvaluationDashboard",
+				"key": "ctrl+shift+d",
+				"when": "editorTextFocus"
+			}
+		],
+		"menus": {
+			"editor/context": [
+				{
+					"command": "cursor-agent.smartEdit",
+					"group": "cursor-agent@1"
+				},
+				{
+					"command": "cursor-agent.semanticSearch",
+					"group": "cursor-agent@2"
+				},
+				{
+					"command": "cursor-agent.createPlan",
+					"group": "cursor-agent@3"
+				},
+				{
+					"command": "cursor-agent.runTerminalCommand",
+					"group": "cursor-agent@4"
+				},
+				{
+					"command": "cursor-agent.executeTests",
+					"group": "cursor-agent@5"
+				},
+				{
+					"command": "cursor-agent.showModeSelector",
+					"group": "cursor-agent@6"
+				},
+				{
+					"command": "cursor-agent.showEvaluationDashboard",
+					"group": "cursor-agent@7"
+				}
+			],
+			"view/title": [
+				{
+					"command": "cursor-agent.approvalCenter",
+					"when": "view == cursor-agent.approvals",
+					"group": "navigation"
+				}
+			]
+		},
+		"views": {
+			"cursor-agent": [
+				{
+					"id": "cursor-agent.planProgress",
+					"name": "Task Planning",
+					"when": "cursor-agent.hasActivePlan",
+					"icon": "$(list-ordered)"
+				},
+				{
+					"id": "cursor-agent.approvals",
+					"name": "Pending Approvals",
+					"when": "cursor-agent.hasPendingApprovals",
+					"icon": "$(checklist)"
+				},
+				{
+					"id": "cursor-agent.terminalHistory",
+					"name": "Terminal History",
+					"when": "cursor-agent.hasTerminalHistory",
+					"icon": "$(terminal)"
+				},
+				{
+					"id": "cursor-agent.errorRecovery",
+					"name": "Error Recovery",
+					"when": "cursor-agent.hasErrors",
+					"icon": "$(warning)"
+				}
+			]
+		},
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "cursor-agent",
+					"title": "Cursor Agent",
+					"icon": "$(robot)"
+				}
+			]
+		},
+		"configuration": {
+			"title": "Cursor Agent",
+			"properties": {
+				"cursor-agent.enableLogging": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable logging for debugging"
+				},
+				"cursor-agent.maxHistoryEntries": {
+					"type": "number",
+					"default": 100,
+					"description": "Maximum number of edit history entries"
+				},
+				"cursor-agent.requireApprovalForFileChanges": {
+					"type": "boolean",
+					"default": true,
+					"description": "Require approval before making file modifications"
+				},
+				"cursor-agent.requireApprovalForDestructiveOps": {
+					"type": "boolean",
+					"default": true,
+					"description": "Require approval for destructive operations"
+				},
+				"cursor-agent.autoSaveApprovedChanges": {
+					"type": "boolean",
+					"default": false,
+					"description": "Automatically save files after approved changes"
+				},
+				"cursor-agent.showDiffPreview": {
+					"type": "boolean",
+					"default": true,
+					"description": "Show diff preview in approval UI"
+				},
+				"cursor-agent.terminalTimeout": {
+					"type": "number",
+					"default": 30000,
+					"description": "Terminal command timeout in milliseconds"
+				},
+				"cursor-agent.maxTerminalHistory": {
+					"type": "number",
+					"default": 50,
+					"description": "Maximum number of terminal history entries"
+				},
+				"cursor-agent.autoRunTests": {
+					"type": "boolean",
+					"default": false,
+					"description": "Automatically run tests after code changes"
+				},
+				"cursor-agent.enableLinting": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable automatic code linting"
+				},
+				"cursor-agent.defaultMode": {
+					"type": "string",
+					"enum": ["code", "explain", "refactor"],
+					"default": "explain",
+					"description": "Default agent mode on startup"
+				},
+				"cursor-agent.enableModeTransitionConfirmation": {
+					"type": "boolean",
+					"default": true,
+					"description": "Require confirmation for potentially destructive mode transitions"
+				},
+				"cursor-agent.enablePerformanceOptimizations": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable automatic performance optimizations"
+				},
+				"cursor-agent.metricsRetentionDays": {
+					"type": "number",
+					"default": 30,
+					"description": "Number of days to retain performance metrics"
+				},
+				"cursor-agent.dashboardAutoRefresh": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable automatic dashboard refresh"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "node ./node_modules/typescript/bin/tsc -p ./",
+		"watch": "node ./node_modules/typescript/bin/tsc -watch -p ./"
+	},
+	"devDependencies": {
+		"@types/node": "16.x",
+		"@types/vscode": "^1.74.0",
+		"typescript": "^4.9.5"
+	},
+	"dependencies": {
+		"@langchain/core": "^0.1.0",
+		"@langchain/langgraph": "^0.1.0",
+		"diff": "^5.1.0"
+	}
+}
